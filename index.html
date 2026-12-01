@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAKKA IPTV</title>
+<style>body{background:#000;color:#fff;font:20px Tahoma,Arial;padding:20px;max-width:520px;margin:auto}input,button{display:block;width:100%;font-size:20px;padding:14px;margin:10px 0;border-radius:10px;border:1px solid #444;background:#14141c;color:#fff;box-sizing:border-box}button{background:linear-gradient(90deg,#19d3ff,#d62cff);border:0;font-weight:bold}</style></head><body>
+<h2>مكه لخدمات الدش — إضافة اشتراك IPTV</h2>
+<input id="a" placeholder="الاسم (اختياري)"><input id="b" dir="ltr" placeholder="عنوان السيرفر http://..."><input id="c" dir="ltr" placeholder="اسم المستخدم"><input id="d" dir="ltr" placeholder="كلمة المرور">
+<button onclick="go()">إرسال إلى التلفزيون</button><p id="m"></p>
+<script>function go(){var t=location.hash.slice(1),v=['a','b','c','d'].map(function(i){return document.getElementById(i).value.replace(/\|/g,'')});
+if(!t||!v[1]||!v[2]||!v[3]){m.textContent='أكمل البيانات (وافتح الصفحة من الباركود)';return}
+fetch('https://ntfy.sh/'+t,{method:'POST',body:v.join('|')}).then(function(r){m.textContent=r.ok?'تم الإرسال ✔ — شاهد التلفزيون':'فشل الإرسال'}).catch(function(){m.textContent='فشل الإرسال'})}</script></body></html>
