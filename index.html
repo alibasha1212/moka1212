@@ -1,8 +1,78 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAKKA IPTV</title>
-<style>body{background:#000;color:#fff;font:20px Tahoma,Arial;padding:20px;max-width:520px;margin:auto}input,button{display:block;width:100%;font-size:20px;padding:14px;margin:10px 0;border-radius:10px;border:1px solid #444;background:#14141c;color:#fff;box-sizing:border-box}button{background:linear-gradient(90deg,#19d3ff,#d62cff);border:0;font-weight:bold}</style></head><body>
-<h2>مكه لخدمات الدش — إضافة اشتراك IPTV</h2>
-<input id="a" placeholder="الاسم (اختياري)"><input id="b" dir="ltr" placeholder="عنوان السيرفر http://..."><input id="c" dir="ltr" placeholder="اسم المستخدم"><input id="d" dir="ltr" placeholder="كلمة المرور">
-<button onclick="go()">إرسال إلى التلفزيون</button><p id="m"></p>
-<script>function go(){var t=location.hash.slice(1),v=['a','b','c','d'].map(function(i){return document.getElementById(i).value.replace(/\|/g,'')});
-if(!t||!v[1]||!v[2]||!v[3]){m.textContent='أكمل البيانات (وافتح الصفحة من الباركود)';return}
-fetch('https://ntfy.sh/'+t,{method:'POST',body:v.join('|')}).then(function(r){m.textContent=r.ok?'تم الإرسال ✔ — شاهد التلفزيون':'فشل الإرسال'}).catch(function(){m.textContent='فشل الإرسال'})}</script></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>مكه لخدمات الدش - إدخال بيانات الاشتراك</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#0a0418;color:#f7f2ff;min-height:100vh;
+ background-image:radial-gradient(60% 50% at 15% 5%,rgba(0,229,255,.20),transparent 70%),radial-gradient(55% 45% at 90% 10%,rgba(255,45,143,.20),transparent 70%),radial-gradient(70% 60% at 60% 100%,rgba(140,90,255,.24),transparent 72%)}
+.wrap{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.brand .dot{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#00e5ff,#ff2d8f);box-shadow:0 0 24px rgba(255,45,143,.55)}
+.brand b{font-size:20px}
+.brand span{display:block;font-size:12px;color:#a794d8;margin-top:2px}
+.card{background:rgba(26,15,50,.86);border:1px solid rgba(150,110,255,.28);border-radius:20px;padding:18px 16px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+h1{font-size:21px;margin-bottom:6px;background:linear-gradient(90deg,#ff2d8f,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{font-size:13px;color:#a794d8;line-height:1.6;margin-bottom:14px}
+label{display:block;font-size:13px;color:#c8baf0;margin:12px 0 6px;font-weight:bold}
+input{width:100%;height:52px;border-radius:14px;border:1px solid rgba(150,110,255,.35);background:rgba(255,255,255,.06);color:#fff;font-size:17px;padding:0 14px;font-family:inherit}
+input:focus{outline:none;border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.25)}
+input[dir=ltr]{direction:ltr;text-align:left}
+button{width:100%;height:56px;margin-top:18px;border:0;border-radius:16px;font-size:19px;font-weight:bold;color:#fff;
+ background-image:linear-gradient(120deg,#ff2d8f,#8b3dff);box-shadow:0 10px 28px rgba(255,45,143,.4);font-family:inherit}
+button:disabled{opacity:.6}
+#st{font-size:14px;margin-top:12px;text-align:center;min-height:22px;color:#ffd60a;line-height:1.5}
+.ok{color:#2bff9e !important}
+.err{color:#ff6b8a !important}
+.note{font-size:12px;color:#7d6faa;margin-top:14px;text-align:center;line-height:1.6}
+</style></head><body>
+<div class="wrap">
+ <div class="brand"><div class="dot"></div><div><b>مكه لخدمات الدش</b><span>إدخال بيانات الاشتراك للتلفزيون</span></div></div>
+ <div class="card">
+  <h1>اكتب بيانات الاشتراك هنا</h1>
+  <p class="sub">البيانات بتتشفر على موبايلك قبل ما تتبعت، والتلفزيون بيفكها لوحده. مفيش حد بيشوفها في النص.</p>
+  <label for="n">اسم الاشتراك (اختياري)</label><input id="n" placeholder="مثال: اشتراك البيت">
+  <label for="s">عنوان السيرفر</label><input id="s" dir="ltr" placeholder="http://example.com:8080" inputmode="url" autocapitalize="off">
+  <label for="u">اسم المستخدم</label><input id="u" dir="ltr" placeholder="username" autocapitalize="off">
+  <label for="p">كلمة المرور</label><input id="p" dir="ltr" type="text" placeholder="password" autocapitalize="off">
+  <button id="go">إرسال للتلفزيون</button>
+  <div id="st"></div>
+ </div>
+ <div class="note">لو الصفحة دي مفتوحة من غير كود الربط، ارجع للتلفزيون وامسح الكود تاني.</div>
+</div>
+<script>
+(function(){
+ var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+ function b64d(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/').replace(/[^A-Za-z0-9+\/=]/g,'');while(s.length%4)s+='=';var o=[],i,n;
+  for(i=0;i<s.length;i+=4){n=(B64.indexOf(s.charAt(i))<<18)|(B64.indexOf(s.charAt(i+1))<<12)|((B64.indexOf(s.charAt(i+2))&63)<<6)|(B64.indexOf(s.charAt(i+3))&63);
+   o.push(n>>16&255);if(s.charAt(i+2)!='=')o.push(n>>8&255);if(s.charAt(i+3)!='=')o.push(n&255)}return o}
+ function b64e(b){var s='',i;for(i=0;i<b.length;i+=3){var n=(b[i]<<16)|((b[i+1]||0)<<8)|(b[i+2]||0);
+  s+=B64.charAt(n>>18&63)+B64.charAt(n>>12&63)+(i+1<b.length?B64.charAt(n>>6&63):'=')+(i+2<b.length?B64.charAt(n&63):'=')}return s}
+ var h=String(location.hash||'').replace(/^#/,''),dot=h.lastIndexOf('.'),topic=dot>0?h.slice(0,dot):'',keyb=dot>0?h.slice(dot+1):'';
+ var st=document.getElementById('st'),go=document.getElementById('go');
+ function say(m,c){st.className=c||'';st.textContent=m}
+ if(!topic||!keyb){go.disabled=true;say('مفيش كود ربط في الرابط. امسح الكود من التلفزيون تاني.','err');return}
+ function send(){
+  var s=document.getElementById('s').value.trim(),u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,n=document.getElementById('n').value.trim();
+  if(!s||!u||!p){say('اكتب عنوان السيرفر واسم المستخدم وكلمة المرور.','err');return}
+  if(!(window.crypto&&crypto.subtle&&crypto.getRandomValues)){say('المتصفح ده مش بيدعم التشفير. افتح الصفحة من كروم أو سفاري.','err');return}
+  go.disabled=true;say('جاري التشفير والإرسال...');
+  var raw=new Uint8Array(b64d(keyb));
+  if(raw.length!=32){say('كود الربط ناقص. امسح الكود من التلفزيون تاني.','err');return}
+  var ek=raw.slice(0,16),mk=raw.slice(16,32),iv=crypto.getRandomValues(new Uint8Array(16));
+  var body=new TextEncoder().encode(JSON.stringify({n:n,s:s,u:u,p:p}));
+  crypto.subtle.importKey('raw',ek,{name:'AES-CTR'},false,['encrypt']).then(function(k){
+   return crypto.subtle.encrypt({name:'AES-CTR',counter:iv,length:128},k,body)}).then(function(ct){
+   ct=new Uint8Array(ct);
+   return crypto.subtle.importKey('raw',mk,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(hk){
+    var buf=new Uint8Array(iv.length+ct.length);buf.set(iv,0);buf.set(ct,iv.length);
+    return crypto.subtle.sign('HMAC',hk,buf).then(function(tag){
+     var all=new Uint8Array(iv.length+ct.length+tag.byteLength);
+     all.set(iv,0);all.set(ct,iv.length);all.set(new Uint8Array(tag),iv.length+ct.length);
+     return fetch('https://ntfy.sh/'+topic,{method:'POST',body:b64e(Array.prototype.slice.call(all))});})})}).then(function(r){
+   if(!r.ok)throw new Error('http '+r.status);
+   say('تم الإرسال. التلفزيون هيملا البيانات لوحده دلوقتي.','ok');
+  }).catch(function(e){go.disabled=false;say('الإرسال فشل: '+e.message,'err')})
+ }
+ go.onclick=send;
+})();
+</script></body></html>
