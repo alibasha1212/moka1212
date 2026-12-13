@@ -10,24 +10,59 @@ body{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#0a0418;c
 .brand .dot{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#00e5ff,#ff2d8f);box-shadow:0 0 24px rgba(255,45,143,.55)}
 .brand b{font-size:20px}
 .brand span{display:block;font-size:12px;color:#a794d8;margin-top:2px}
-.card{background:rgba(26,15,50,.86);border:1px solid rgba(150,110,255,.28);border-radius:20px;padding:18px 16px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.card{background:rgba(26,15,50,.86);border:1px solid rgba(150,110,255,.28);border-radius:20px;padding:18px 16px 22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 h1{font-size:21px;margin-bottom:6px;background:linear-gradient(90deg,#ff2d8f,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 p.sub{font-size:13px;color:#a794d8;line-height:1.6;margin-bottom:14px}
 label{display:block;font-size:13px;color:#c8baf0;margin:12px 0 6px;font-weight:bold}
 input{width:100%;height:52px;border-radius:14px;border:1px solid rgba(150,110,255,.35);background:rgba(255,255,255,.06);color:#fff;font-size:17px;padding:0 14px;font-family:inherit}
 input:focus{outline:none;border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.25)}
 input[dir=ltr]{direction:ltr;text-align:left}
-button{width:100%;height:56px;margin-top:18px;border:0;border-radius:16px;font-size:19px;font-weight:bold;color:#fff;
+button{display:block;width:100%;height:58px;margin-top:22px;border:0;border-radius:16px;font-size:19px;font-weight:bold;color:#fff;
  background-image:linear-gradient(120deg,#ff2d8f,#8b3dff);box-shadow:0 10px 28px rgba(255,45,143,.4);font-family:inherit}
-button:disabled{opacity:.6}
-#st{font-size:14px;margin-top:12px;text-align:center;min-height:22px;color:#ffd60a;line-height:1.5}
-.ok{color:#2bff9e !important}
-.err{color:#ff6b8a !important}
-.note{font-size:12px;color:#7d6faa;margin-top:14px;text-align:center;line-height:1.6}
+button:active{transform:translateY(1px)}
+button[disabled]{opacity:.85}
+#st{display:none;margin-top:18px;padding:14px 12px;border-radius:14px;font-size:15px;line-height:1.6;text-align:center;
+ background:rgba(255,255,255,.06);border:1px solid rgba(150,110,255,.3);color:#ffd60a}
+#st.on{display:block}
+#st.ok{color:#2bff9e;border-color:rgba(43,255,158,.45);background:rgba(43,255,158,.1)}
+#st.err{color:#ff9db2;border-color:rgba(255,107,138,.5);background:rgba(255,107,138,.12)}
+/* ---- no code state: nothing else on screen ---- */
+#nocode{display:none}
+body.nocode #form{display:none}
+body.nocode #nocode{display:block}
+.nc{background:rgba(40,12,34,.9);border:2px solid rgba(255,107,138,.55);border-radius:22px;padding:26px 18px 24px;text-align:center;
+ box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.qrbadge{width:112px;height:112px;margin:0 auto 18px;border-radius:24px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 0 4px rgba(255,107,138,.35),0 0 34px rgba(255,45,143,.5)}
+.qrbadge svg{width:74px;height:74px;display:block}
+.qrbadge .x{position:absolute;top:-10px;left:-10px;width:40px;height:40px;border-radius:50%;background:#ff2d55;color:#fff;font-size:26px;font-weight:bold;line-height:38px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.nc h2{font-size:25px;line-height:1.35;margin-bottom:12px;color:#fff}
+.nc p{font-size:16px;line-height:1.85;color:#e6dcff;margin-bottom:10px}
+.nc .steps{margin:18px 0 4px;padding:16px 14px;border-radius:16px;background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.35);text-align:right}
+.nc .steps b{display:block;font-size:15px;color:#7ef0ff;margin-bottom:8px}
+.nc .steps span{display:block;font-size:15px;line-height:1.9;color:#eaf9ff}
 </style></head><body>
 <div class="wrap">
  <div class="brand"><div class="dot"></div><div><b>مكه لخدمات الدش</b><span>إدخال بيانات الاشتراك للتلفزيون</span></div></div>
- <div class="card">
+
+ <div id="nocode">
+  <div class="nc">
+   <div class="qrbadge"><span class="x">&times;</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="1.5" fill="#0a0418"/><rect x="16" y="1" width="7" height="7" rx="1.5" fill="#0a0418"/><rect x="1" y="16" width="7" height="7" rx="1.5" fill="#0a0418"/><rect x="3" y="3" width="3" height="3" fill="#fff"/><rect x="18" y="3" width="3" height="3" fill="#fff"/><rect x="3" y="18" width="3" height="3" fill="#fff"/><rect x="10" y="10" width="4" height="4" fill="#0a0418"/><rect x="16" y="10" width="3" height="3" fill="#0a0418"/><rect x="10" y="16" width="3" height="3" fill="#0a0418"/><rect x="20" y="16" width="3" height="3" fill="#0a0418"/></svg>
+   </div>
+   <h2>الصفحة دي مفتوحة من غير كود الربط</h2>
+   <p>مفيش بيانات هتتبعت من غير الكود، ومفيش حاجة تتعمل من هنا.</p>
+   <div class="steps">
+    <b>إزاي تفتحها صح:</b>
+    <span>1. على التلفزيون افتح تطبيق MAKKA IPTV.</span>
+    <span>2. في شاشة إضافة الاشتراك، هتلاقي كود مربع.</span>
+    <span>3. افتح كاميرا الموبايل وامسح الكود.</span>
+    <span>4. الصفحة هتفتح لوحدها بالكود، وهتلاقي مكان البيانات.</span>
+   </div>
+   <p style="font-size:14px;color:#bda9ef;margin-top:14px">مش لاقي الكود على الشاشة؟ اقفل التطبيق من التلفزيون وافتحه تاني.</p>
+  </div>
+ </div>
+
+ <div class="card" id="form">
   <h1>اكتب بيانات الاشتراك هنا</h1>
   <p class="sub">البيانات بتتشفر على موبايلك قبل ما تتبعت، والتلفزيون بيفكها لوحده. مفيش حد بيشوفها في النص.</p>
   <label for="n">اسم الاشتراك (اختياري)</label><input id="n" placeholder="مثال: اشتراك البيت">
@@ -37,7 +72,6 @@ button:disabled{opacity:.6}
   <button id="go">إرسال للتلفزيون</button>
   <div id="st"></div>
  </div>
- <div class="note">لو الصفحة دي مفتوحة من غير كود الربط، ارجع للتلفزيون وامسح الكود تاني.</div>
 </div>
 <script>
 (function(){
@@ -48,16 +82,17 @@ button:disabled{opacity:.6}
  function b64e(b){var s='',i;for(i=0;i<b.length;i+=3){var n=(b[i]<<16)|((b[i+1]||0)<<8)|(b[i+2]||0);
   s+=B64.charAt(n>>18&63)+B64.charAt(n>>12&63)+(i+1<b.length?B64.charAt(n>>6&63):'=')+(i+2<b.length?B64.charAt(n&63):'=')}return s}
  var h=String(location.hash||'').replace(/^#/,''),dot=h.lastIndexOf('.'),topic=dot>0?h.slice(0,dot):'',keyb=dot>0?h.slice(dot+1):'';
+ /* no pairing code: no form, no button, one panel that says so */
+ if(!topic||!keyb){document.body.className='nocode';return}
  var st=document.getElementById('st'),go=document.getElementById('go');
- function say(m,c){st.className=c||'';st.textContent=m}
- if(!topic||!keyb){go.disabled=true;say('مفيش كود ربط في الرابط. امسح الكود من التلفزيون تاني.','err');return}
+ function say(m,c){st.className='on'+(c?' '+c:'');st.textContent=m}
  function send(){
   var s=document.getElementById('s').value.trim(),u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,n=document.getElementById('n').value.trim();
   if(!s||!u||!p){say('اكتب عنوان السيرفر واسم المستخدم وكلمة المرور.','err');return}
   if(!(window.crypto&&crypto.subtle&&crypto.getRandomValues)){say('المتصفح ده مش بيدعم التشفير. افتح الصفحة من كروم أو سفاري.','err');return}
-  go.disabled=true;say('جاري التشفير والإرسال...');
   var raw=new Uint8Array(b64d(keyb));
   if(raw.length!=32){say('كود الربط ناقص. امسح الكود من التلفزيون تاني.','err');return}
+  go.disabled=true;say('جاري التشفير والإرسال...');
   var ek=raw.slice(0,16),mk=raw.slice(16,32),iv=crypto.getRandomValues(new Uint8Array(16));
   var body=new TextEncoder().encode(JSON.stringify({n:n,s:s,u:u,p:p}));
   crypto.subtle.importKey('raw',ek,{name:'AES-CTR'},false,['encrypt']).then(function(k){
